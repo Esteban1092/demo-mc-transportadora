@@ -1,0 +1,1890 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>MC Transportadora — Transporte ejecutivo en CDMX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f4ee;
+    --paper-2:#efeadf;
+    --card:#fffefa;
+    --ink:#16211c;
+    --ink-2:#3d4a43;
+    --muted:#707a72;
+    --green:#123c2c;
+    --green-2:#0b2a1f;
+    --green-3:#1a4d38;
+    --gold:#9c7c3c;
+    --gold-2:#c2a15c;
+    --gold-soft:#f1e9d6;
+    --red:#8c3a2e;
+    --wa:#14663e;
+    --line:#d5cdb9;
+    --line-soft:#e3ddcd;
+    --ok:#14663e;
+    --warn:#8a6a24;
+    --danger:#8c3a2e;
+    --radius:3px;
+    --shadow:0 22px 44px rgba(11,42,31,.07);
+    --serif:"Marcellus",Georgia,serif;
+    --italic:"Cormorant Garamond",Georgia,serif;
+    --sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:.015em;margin:0}
+  p{margin:0}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  ::selection{background:var(--gold-soft);color:var(--green-2)}
+
+  /* ---------- Encabezado: membrete ---------- */
+  header.top{
+    position:sticky;top:0;z-index:60;
+    background:rgba(246,244,238,.97);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 4px 0 -3px var(--gold-2);
+    color:var(--ink);
+  }
+  .top-in{display:flex;align-items:center;gap:26px;padding:14px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;margin-right:auto;text-decoration:none;color:var(--ink)}
+  .logo{
+    width:50px;height:50px;flex:0 0 50px;border-radius:50%;
+    display:grid;place-items:center;
+    border:1px solid var(--gold);
+    box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--green);
+    color:var(--green-2);
+    font-family:var(--serif);font-size:17px;letter-spacing:.08em;line-height:1;padding-left:.08em;
+  }
+  .brand-name{font-family:var(--serif);font-size:20px;letter-spacing:.22em;text-transform:uppercase;line-height:1.15;color:var(--green-2)}
+  .brand-sub{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:4px;font-weight:600}
+  nav.main{display:flex;gap:26px;flex-wrap:wrap}
+  nav.main button{
+    min-height:42px;padding:8px 2px;border:none;border-bottom:1px solid transparent;
+    background:transparent;color:var(--ink-2);font-weight:600;font-size:12.5px;
+    letter-spacing:.16em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  nav.main button svg{width:15px;height:15px;color:var(--gold)}
+  nav.main button:hover{color:var(--green-2)}
+  nav.main button.active{color:var(--green-2);border-bottom-color:var(--gold)}
+  .phone-chip{
+    display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 16px;
+    border:1px solid var(--green);border-radius:var(--radius);background:transparent;
+    color:var(--green-2);text-decoration:none;font-weight:600;font-size:14.5px;letter-spacing:.04em;
+  }
+  .phone-chip:hover{background:var(--green);color:#f3efe3}
+  .phone-chip svg{width:15px;height:15px}
+  .phone-chip small{color:var(--red);font-weight:700;text-transform:uppercase;font-size:9.5px;letter-spacing:.14em}
+  .phone-chip:hover small{color:var(--gold-2)}
+  .dot-live{width:7px;height:7px;border-radius:50%;background:var(--wa);flex:0 0 7px}
+
+  /* ---------- Franja de servicios ---------- */
+  .ticker{background:var(--green-2);color:#e9e2cf}
+  .ticker-in{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;padding:9px 12px}
+  .ticker span{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;padding:2px 14px;white-space:nowrap}
+  .ticker b{color:var(--gold-2);font-weight:400;font-size:8px;vertical-align:2px;margin-left:26px}
+  @media (prefers-reduced-motion:reduce){.pane{animation:none}.seal-ring{animation:none}html{scroll-behavior:auto}}
+
+  /* ---------- Portada ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;padding:64px 0 8px;align-items:start}
+  .hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px}
+  .hero-eyebrow::after{content:"";height:1px;width:72px;background:var(--gold-2)}
+  .hero h1{font-size:clamp(44px,6.2vw,74px);line-height:1.08;color:var(--green-2);margin-top:22px;max-width:640px}
+  .hero h1 em{font-family:var(--italic);font-style:italic;font-weight:500;color:var(--gold);letter-spacing:0}
+  .hero p.lead{color:var(--ink-2);font-size:17px;line-height:1.75;max-width:580px;margin-top:24px}
+  .hero p.lead strong{color:var(--green-2);font-weight:600}
+  .hero-meta{display:flex;gap:0;flex-wrap:wrap;margin-top:38px;border-top:1px solid var(--line)}
+  .meta-chip{
+    flex:1 1 170px;display:block;
+    font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.5;
+    padding:16px 18px 4px 0;
+  }
+  .meta-chip svg{display:none}
+  .meta-chip::before{content:attr(data-num);font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;margin-right:12px}
+  .meta-chip span{color:var(--muted);font-weight:500}
+  .hero-side{border-left:1px solid var(--line);padding-left:36px;display:flex;flex-direction:column;align-items:flex-start;gap:30px}
+  .seal{width:172px;height:172px;color:var(--green)}
+  .seal-ring{transform-origin:50% 50%;animation:sealspin 70s linear infinite}
+  @keyframes sealspin{to{transform:rotate(360deg)}}
+  .principles{list-style:none;margin:0;padding:0;width:100%}
+  .principles li{padding:15px 0;border-top:1px solid var(--line-soft)}
+  .principles li:first-child{border-top:none;padding-top:0}
+  .principles b{display:flex;align-items:baseline;gap:12px;font-family:var(--serif);font-weight:400;font-size:18px;color:var(--green-2);letter-spacing:.04em}
+  .principles b i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gold)}
+  .principles p{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:5px;padding-left:34px}
+
+  /* ---------- Encabezado de sección numerada ---------- */
+  .section-head{display:flex;align-items:baseline;gap:20px;margin:56px 0 0;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+  .section-head .s-num{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.14em}
+  .section-head h2{font-size:30px;color:var(--green-2);letter-spacing:.06em;text-transform:uppercase}
+  .section-head span.s-note{margin-left:auto;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:right}
+
+  /* ---------- Layout ---------- */
+  .grid>*{min-width:0}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:44px;align-items:start;padding:34px 0 10px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .wizard{padding:36px 38px}
+  aside.summary{
+    padding:32px 30px;position:sticky;top:104px;
+    background:var(--green-2);color:#ece5d2;border-color:var(--green-2);
+    box-shadow:inset 0 0 0 1px rgba(194,161,92,.55), inset 0 0 0 5px var(--green-2), inset 0 0 0 6px rgba(194,161,92,.35), var(--shadow);
+  }
+  aside.summary h3{font-size:23px;display:flex;align-items:center;gap:12px;color:#f3efe3;letter-spacing:.08em;text-transform:uppercase}
+  aside.summary h3 svg{width:20px;height:20px;color:var(--gold-2)}
+
+  /* Pasos */
+  .steps{display:flex;gap:0;margin:0 0 34px;border-bottom:1px solid var(--line)}
+  .step-tab{
+    flex:1;min-width:0;min-height:58px;border:none;background:transparent;
+    text-align:left;padding:10px 14px 14px;color:var(--muted);
+    display:flex;flex-direction:column;gap:3px;position:relative;
+  }
+  .step-tab::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:transparent}
+  .step-tab b{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .step-tab span{font-family:var(--serif);font-size:17px;letter-spacing:.05em;line-height:1.15}
+  .step-tab.on{color:var(--green-2)}
+  .step-tab.on::after{background:var(--gold)}
+  .step-tab.done{color:var(--ink-2)}
+  .step-tab:disabled{cursor:default}
+
+  .pane{display:none;animation:fade .3s ease}
+  .pane.on{display:block}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .pane h2{font-size:33px;margin-bottom:10px;color:var(--green-2)}
+  .pane .sub{color:var(--ink-2);font-size:15px;line-height:1.7;margin-bottom:30px;max-width:560px}
+
+  label.f{display:block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin:0 0 10px}
+  .field{margin-bottom:26px}
+  .input{
+    width:100%;min-height:54px;padding:13px 16px;border-radius:var(--radius);
+    background:#fff;border:1px solid var(--line);color:var(--ink);
+    font-size:16px;
+  }
+  .input::placeholder{color:#a3a99e}
+  .input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px var(--gold-soft)}
+  select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23123c2c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+  textarea.input{min-height:88px;resize:vertical;line-height:1.6}
+  input[type="date"].input,input[type="time"].input{color-scheme:light}
+
+  .searchbox{position:relative}
+  .searchbox .s-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--gold);pointer-events:none}
+  .searchbox .input{padding-left:48px;padding-right:48px}
+  .searchbox .clear{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    width:38px;height:38px;border-radius:var(--radius);border:none;background:transparent;color:var(--muted);
+    display:none;place-items:center;
+  }
+  .searchbox .clear svg{width:16px;height:16px}
+  .searchbox.has-text .clear{display:grid}
+  .suggest{
+    position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 24px 44px rgba(11,42,31,.14);overflow:hidden;display:none;max-height:340px;overflow-y:auto;
+  }
+  .suggest.open{display:block}
+  .suggest button{
+    width:100%;min-height:58px;display:flex;align-items:center;gap:12px;text-align:left;
+    padding:11px 16px;background:#fff;border:none;border-bottom:1px solid var(--line-soft);color:var(--ink);
+  }
+  .suggest button:last-child{border-bottom:none}
+  .suggest button:hover,.suggest button.hl{background:var(--paper)}
+  .suggest .s-name{font-family:var(--serif);font-size:17px;color:var(--green-2)}
+  .suggest .s-zone{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .suggest .s-go{margin-left:auto;flex:0 0 auto;color:var(--gold);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.16em;display:inline-flex;align-items:center;gap:6px}
+  .suggest .s-go svg{width:14px;height:14px}
+  .suggest .s-none{padding:18px;color:var(--ink-2);font-size:14.5px;line-height:1.65}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{
+    min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--ink-2);font-weight:600;font-size:12.5px;letter-spacing:.05em;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip:hover{border-color:var(--gold);color:var(--green-2)}
+  .chip.on{background:var(--green);border-color:var(--green);color:#f3efe3}
+  .chip svg{width:14px;height:14px}
+
+  .costo-note{
+    display:none;gap:14px;padding:20px;margin-top:20px;
+    background:var(--paper);border:1px solid var(--gold-2);border-radius:var(--radius);
+  }
+  .costo-note.show{display:flex}
+  .costo-note svg{width:21px;height:21px;color:var(--gold);flex:0 0 21px;margin-top:2px}
+  .costo-note p{font-size:14.5px;line-height:1.7;color:var(--ink)}
+  .costo-note p span{color:var(--ink-2)}
+  .costo-note .wa-btn{margin-top:14px}
+
+  /* Vehículos: filas de registro */
+  .vehicles{border-top:1px solid var(--line)}
+  .veh{
+    width:100%;text-align:left;padding:20px 14px 20px 6px;
+    background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--ink);
+    display:grid;grid-template-columns:118px minmax(0,1fr) auto;column-gap:22px;align-items:center;position:relative;
+  }
+  .veh:hover{background:var(--paper)}
+  .veh.on{background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold-2)}
+  .veh .check{
+    position:absolute;top:16px;right:14px;width:24px;height:24px;border-radius:50%;
+    border:1px solid var(--line);display:grid;place-items:center;color:transparent;background:#fff;
+  }
+  .veh .check svg{width:13px;height:13px}
+  .veh.on .check{background:var(--green);border-color:var(--green);color:#f3efe3}
+  .veh .v-art{display:flex;align-items:center;color:var(--green);grid-row:1/3}
+  .veh .v-art svg{width:108px;height:46px;stroke-width:1.5}
+  .veh .v-name{font-family:var(--serif);font-size:24px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:var(--green-2)}
+  .veh .v-cap{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:3px}
+  .veh .v-note{grid-column:3;grid-row:1/3;padding-right:38px;text-align:right;font-family:var(--italic);font-style:italic;font-size:18px;color:var(--gold)}
+  .veh .v-note small{display:block;font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
+
+  .hours-row{
+    display:none;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px;padding:20px;
+    border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);
+  }
+  .hours-row.show{display:flex}
+  .hours-row .h-txt{flex:1;min-width:200px}
+  .hours-row .h-txt strong{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--green-2)}
+  .hours-row .h-txt span{color:var(--ink-2);font-size:13.5px;line-height:1.6}
+
+  .stepper{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .stepper button{
+    width:42px;height:42px;border-radius:50%;border:none;background:transparent;color:var(--green);
+    font-size:19px;display:grid;place-items:center;line-height:1;
+  }
+  .stepper button:hover{background:var(--gold-soft)}
+  .stepper button:disabled{opacity:.3;cursor:default}
+  .stepper .val{min-width:46px;text-align:center;font-size:17px;font-weight:600;font-family:var(--mono)}
+  .stepper .val small{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-family:var(--sans);font-weight:600}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .count-row{
+    display:flex;align-items:center;gap:18px;padding:18px 6px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .count-row .c-icon{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold-2);color:var(--green)}
+  .count-row .c-icon svg{width:20px;height:20px}
+  .count-row .c-txt{flex:1;min-width:0}
+  .count-row .c-txt strong{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--green-2)}
+  .count-row .c-txt span{color:var(--muted);font-size:13px}
+
+  .alert{
+    display:none;gap:12px;padding:18px;border-radius:var(--radius);margin:16px 0;
+    background:#f7ece7;border:1px solid #d9b3a6;font-size:14.5px;line-height:1.65;
+  }
+  .alert.show{display:flex}
+  .alert svg{width:20px;height:20px;color:var(--danger);flex:0 0 20px;margin-top:1px}
+  .alert button{
+    margin-top:10px;min-height:40px;padding:8px 16px;border-radius:var(--radius);border:1px solid var(--green);
+    background:var(--green);color:#f3efe3;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .err{display:none;color:var(--danger);font-size:13.5px;margin-top:9px}
+  .err.show{display:block}
+
+  /* Pago: filas */
+  .pays{border-top:1px solid var(--line)}
+  .pay{
+    width:100%;text-align:left;padding:18px 14px 18px 6px;
+    background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--ink);
+    display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:18px;align-items:center;position:relative;
+  }
+  .pay:hover{background:var(--paper)}
+  .pay.on{background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold-2)}
+  .pay>svg{width:26px;height:26px;color:var(--green);grid-row:1/3;justify-self:center}
+  .pay strong{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--green-2);letter-spacing:.03em}
+  .pay span{color:var(--muted);font-size:13.5px;line-height:1.6;grid-column:2}
+  .pay .radio{grid-column:3;grid-row:1/3;width:20px;height:20px;border-radius:50%;border:1px solid var(--muted);background:#fff}
+  .pay.on .radio{border-color:var(--green);background:radial-gradient(circle,var(--green) 0 5px,#fff 6px)}
+  .pay-note{margin-top:18px;padding:16px 18px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line-soft);color:var(--ink-2);font-size:14.5px;line-height:1.7}
+  .pay-note strong{color:var(--green-2)}
+
+  /* Botones */
+  .actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{
+    min-height:54px;padding:13px 28px;border-radius:var(--radius);border:1px solid var(--green);
+    background:transparent;color:var(--green-2);font-weight:600;font-size:12.5px;
+    letter-spacing:.16em;text-transform:uppercase;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn:hover{background:var(--gold-soft)}
+  .btn.primary{flex:1;background:var(--green);color:#f3efe3}
+  .btn.primary:hover{background:var(--green-3)}
+  .btn.ghost{border-color:var(--line);color:var(--ink-2)}
+  .btn.ghost:hover{border-color:var(--gold);background:transparent;color:var(--green-2)}
+  .btn.danger{border-color:#c99a8c;color:var(--red);background:transparent}
+  .btn.danger:hover{background:#f7ece7}
+  .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn.wa:hover{background:#0f5734}
+  .btn.small{min-height:46px;padding:10px 20px;font-size:11.5px}
+  .btn:disabled{opacity:.4;cursor:default}
+
+  /* Resumen */
+  .sum-route{display:flex;gap:16px;margin:26px 0 8px}
+  .sum-rail{display:flex;flex-direction:column;align-items:center;padding-top:6px}
+  .sum-rail .r-dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold-2);background:var(--green-2);flex:0 0 9px}
+  .sum-rail .r-dot.end{background:var(--gold-2)}
+  .sum-rail .r-line{width:1px;flex:1;min-height:30px;background:linear-gradient(180deg,var(--gold-2),rgba(194,161,92,.25))}
+  .sum-points{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+  .sum-points small{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#b7bfa9;font-weight:600;margin-bottom:5px}
+  .sum-points strong{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;display:block;color:#f7f3e7}
+  .sum-rows{margin-top:22px;border-top:1px solid rgba(194,161,92,.4)}
+  .sum-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(236,229,210,.14);font-size:14px}
+  .sum-row span{color:#b7bfa9}
+  .sum-row b{text-align:right;font-weight:600;color:#f7f3e7}
+  .sum-costo{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:22px}
+  .sum-costo>span{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#b7bfa9;font-weight:600}
+  .sum-costo .amount{font-family:var(--serif);font-size:26px;letter-spacing:.04em;color:var(--gold-2);line-height:1.15;text-align:right}
+  .sum-costo .amount small{display:block;font-family:var(--sans);font-size:11.5px;color:#b7bfa9;margin-top:6px;letter-spacing:.03em}
+  .sum-foot{margin-top:20px;color:#a9b39b;font-size:13px;line-height:1.7}
+  .sum-wa{margin-top:20px;width:100%}
+
+  /* Revisión */
+  .review{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .review .r-group{padding:20px 22px;border-bottom:1px solid var(--line-soft);background:#fff}
+  .review .r-group:last-child{border-bottom:none}
+  .review .r-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .review .r-head b{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .review .r-head button{min-height:36px;padding:6px 14px;border-radius:var(--radius);border:1px solid var(--line);background:transparent;color:var(--green-2);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .review .r-head button:hover{border-color:var(--gold)}
+  .review p{font-size:15.5px;line-height:1.7;color:var(--ink)}
+  .review p span{color:var(--muted)}
+
+  /* ---------- Destinos: índice ---------- */
+  section.block{padding:70px 0 6px}
+  .block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .block-head .b-title{display:flex;align-items:baseline;gap:20px}
+  .block-head .s-num{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.14em}
+  .block-head h2{font-size:clamp(34px,4.6vw,48px);color:var(--green-2);line-height:1.1}
+  .block-head h2 em{font-family:var(--italic);font-style:italic;font-weight:500;color:var(--gold)}
+  .block-head p{color:var(--ink-2);font-size:15px;margin-top:14px;max-width:560px;line-height:1.7}
+  .destino-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 52px;margin-top:30px;border-top:1px solid var(--ink)}
+  .destino{
+    text-align:left;padding:20px 10px 18px 52px;color:var(--ink);background:transparent;border:none;
+    border-bottom:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:3px;position:relative;width:100%;
+  }
+  .destino:hover{background:rgba(194,161,92,.08)}
+  .destino.sel{background:var(--gold-soft)}
+  .destino .t-num{position:absolute;left:6px;top:24px;font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.08em}
+  .destino.sel::after{
+    content:"Seleccionado";position:absolute;top:20px;right:10px;
+    font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--green);border:1px solid var(--gold);padding:3px 8px;border-radius:2px;
+  }
+  .destino .t-zone{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .destino .t-name{font-family:var(--serif);font-size:22px;line-height:1.25;color:var(--green-2);padding-right:110px}
+  .destino .t-note{color:var(--muted);font-size:13px;font-family:var(--italic);font-style:italic;font-size:15.5px}
+  .destino .t-foot{margin-top:10px;display:flex;align-items:baseline;gap:14px;border-top:1px dotted var(--line);padding-top:10px}
+  .destino .t-costo{color:var(--muted);font-size:12px;letter-spacing:.04em}
+  .destino .t-go{margin-left:auto;color:var(--green);font-weight:600;font-size:11px;display:inline-flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.18em}
+  .destino .t-go svg{width:14px;height:14px}
+  .destino-empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);border:1px solid var(--line-soft);font-size:14.5px;line-height:1.65}
+  .destino-note{color:var(--ink-2);font-size:14px;margin-top:24px;line-height:1.75;max-width:640px}
+  .destino-note strong{color:var(--green-2)}
+
+  /* ---------- Confirmación / Seguimiento ---------- */
+  .view{display:none}
+  .view.on{display:block}
+  .confirm-wrap{max-width:760px;margin:0 auto;padding:64px 0 24px}
+  .confirm-card{
+    padding:52px 48px;text-align:center;position:relative;
+    box-shadow:inset 0 0 0 1px var(--line), inset 0 0 0 5px var(--card), inset 0 0 0 6px var(--gold-soft), var(--shadow);
+  }
+  .confirm-badge{
+    width:72px;height:72px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--card), inset 0 0 0 4px var(--green);
+    color:var(--green);
+  }
+  .confirm-badge svg{width:30px;height:30px}
+  .confirm-card h2{font-size:40px;color:var(--green-2)}
+  .confirm-card .c-sub{color:var(--ink-2);margin:14px auto 0;font-size:15px;line-height:1.75;max-width:520px}
+  .folio{
+    margin:32px auto 8px;display:inline-flex;align-items:center;gap:22px;padding:18px 26px;border-radius:var(--radius);
+    background:var(--paper);border:1px solid var(--gold-2);
+  }
+  .folio small{display:block;text-align:left;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .folio b{font-family:var(--mono);font-size:32px;font-weight:500;letter-spacing:.14em;color:var(--green-2);line-height:1.15}
+  .folio button{min-height:42px;padding:9px 16px;border-radius:var(--radius);border:1px solid var(--green);background:transparent;color:var(--green-2);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:7px;align-items:center}
+  .folio button:hover{background:var(--gold-soft)}
+  .folio button svg{width:14px;height:14px}
+  .confirm-details{text-align:left;margin-top:30px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .confirm-details .sum-row{padding:13px 18px;background:#fff;border-bottom:1px solid var(--line-soft)}
+  .confirm-details .sum-row:last-child{border-bottom:none}
+  .confirm-details .sum-row span{color:var(--muted)}
+  .confirm-details .sum-row b{color:var(--ink)}
+  .confirm-actions{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+  .confirm-actions .btn{flex:1}
+
+  .track-hero{padding:56px 0 0}
+  .track-hero h1{font-size:clamp(38px,5.4vw,56px);color:var(--green-2);margin-top:18px}
+  .track-hero h1 em{font-family:var(--mono);font-style:normal;font-size:.62em;letter-spacing:.1em;color:var(--gold);vertical-align:.18em}
+  .track-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:44px;align-items:start;padding:34px 0 10px}
+  .track-main{padding:38px}
+  .track-side{display:flex;flex-direction:column;gap:22px}
+  .track-side .card{padding:28px}
+  .status-hero{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .status-hero .s-ic{
+    width:62px;height:62px;flex:0 0 62px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--card), inset 0 0 0 4px var(--green);
+    color:var(--green);
+  }
+  .status-hero .s-ic svg{width:27px;height:27px}
+  .status-hero h2{font-size:36px;line-height:1.12;color:var(--green-2)}
+  .status-hero p{color:var(--ink-2);font-size:15px;line-height:1.7;margin-top:8px;max-width:470px}
+  .eta{margin-left:auto;text-align:right}
+  .eta small{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .eta b{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--green);line-height:1.25}
+  .progress{height:3px;background:var(--line-soft);margin:34px 0 6px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .7s ease}
+  .route-track{position:relative;margin:38px 10px 4px}
+  .route-track .rt-line{height:1px;background:var(--line)}
+  .route-track .rt-car{
+    position:absolute;top:50%;left:0;transform:translate(-50%,-50%);
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:var(--card);color:var(--green);border:1px solid var(--gold);
+    box-shadow:inset 0 0 0 3px var(--card), inset 0 0 0 4px var(--green), 0 10px 22px rgba(11,42,31,.12);
+    transition:left .9s ease;
+  }
+  .route-track .rt-car svg{width:23px;height:23px}
+  .rt-labels{display:flex;justify-content:space-between;gap:16px;margin-top:26px;font-size:13px}
+  .rt-labels div{max-width:46%}
+  .rt-labels div:last-child{text-align:right}
+  .rt-labels small{display:block;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .rt-labels b{font-family:var(--serif);font-weight:400;font-size:16.5px;line-height:1.4;color:var(--green-2)}
+
+  .timeline{margin-top:38px;display:flex;flex-direction:column}
+  .tl-item{display:flex;gap:18px;position:relative;padding-bottom:26px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:18px;top:42px;bottom:0;width:1px;background:var(--line)}
+  .tl-item:last-child::before{display:none}
+  .tl-item.done::before{background:var(--gold-2)}
+  .tl-dot{
+    width:37px;height:37px;flex:0 0 37px;border-radius:50%;display:grid;place-items:center;z-index:1;
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+  }
+  .tl-dot svg{width:16px;height:16px}
+  .tl-item.done .tl-dot{border-color:var(--gold);color:var(--green)}
+  .tl-item.now .tl-dot{background:var(--green);border-color:var(--green);color:#f3efe3;box-shadow:0 0 0 5px var(--gold-soft)}
+  .tl-txt{flex:1;padding-top:6px;min-width:0}
+  .tl-txt b{font-family:var(--serif);font-weight:400;font-size:18px;color:var(--green-2)}
+  .tl-item:not(.done):not(.now) .tl-txt b{color:var(--muted)}
+  .tl-txt p{color:var(--ink-2);font-size:13.5px;line-height:1.6;margin-top:3px}
+  .tl-time{color:var(--muted);font-size:12px;padding-top:10px;flex:0 0 auto;font-family:var(--mono)}
+
+  .driver{display:flex;gap:16px;align-items:flex-start}
+  .avatar{
+    width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--card), inset 0 0 0 4px var(--green);
+    font-family:var(--serif);font-size:19px;letter-spacing:.06em;color:var(--green-2);
+  }
+  .driver b{font-family:var(--serif);font-weight:400;font-size:20px;display:block;color:var(--green-2)}
+  .driver span{color:var(--ink-2);font-size:13.5px;line-height:1.6;display:block}
+  .plate{
+    display:inline-block;margin-top:9px;padding:5px 14px;border-radius:2px;
+    background:#fff;color:var(--ink);font-weight:500;letter-spacing:.2em;font-size:14.5px;
+    border:1px solid var(--ink-2);font-family:var(--mono);
+  }
+  .driver-wait{color:var(--ink-2);font-size:14.5px;line-height:1.7}
+  .side-title{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+  .side-title::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+  .board-code{display:flex;align-items:center;gap:20px}
+  .board-code .code{font-family:var(--mono);font-size:36px;font-weight:500;letter-spacing:.24em;color:var(--green-2)}
+  .board-code p{color:var(--ink-2);font-size:13px;line-height:1.65}
+  .track-controls{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+  .switch-row{display:flex;align-items:center;gap:16px;margin-top:22px;padding:18px 20px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line-soft)}
+  .switch-row p{flex:1;font-size:14.5px;font-weight:600;line-height:1.5;color:var(--green-2)}
+  .switch-row p span{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:2px}
+  .switch{width:56px;height:31px;flex:0 0 56px;border-radius:999px;border:1px solid var(--line);background:#fff;position:relative;padding:0}
+  .switch i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--muted);transition:left .2s,background .2s}
+  .switch.on{background:var(--green);border-color:var(--green)}
+  .switch.on i{left:28px;background:var(--gold-2)}
+
+  .stars{display:flex;gap:8px;margin:6px 0 16px}
+  .stars button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#cfc7ae;display:grid;place-items:center}
+  .stars button svg{width:20px;height:20px}
+  .stars button.on{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+  .cancel-box{display:none;margin-top:20px;padding:20px;border-radius:var(--radius);background:#f7ece7;border:1px solid #d9b3a6}
+  .cancel-box.show{display:block}
+  .cancel-box p{font-size:14.5px;line-height:1.7}
+  .cancel-box .actions{margin-top:16px}
+  .empty-track{max-width:640px;margin:0 auto;padding:84px 0 40px;text-align:center}
+  .empty-track .e-ic{width:84px;height:84px;margin:0 auto 28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--green);color:var(--green)}
+  .empty-track .e-ic svg{width:38px;height:38px}
+  .empty-track h2{font-size:40px;color:var(--green-2)}
+  .empty-track p{color:var(--ink-2);line-height:1.75;margin:16px auto 32px;max-width:460px;font-size:15.5px}
+
+  #trackDetails .sum-row{border-bottom:1px solid var(--line-soft)}
+  #trackDetails .sum-row span{color:var(--muted)}
+  #trackDetails .sum-row b{color:var(--ink)}
+  .track-side .sum-costo>span{color:var(--muted)}
+  .track-side .sum-costo .amount{color:var(--green)}
+  .track-side .sum-costo .amount small{color:var(--muted)}
+
+  footer{margin-top:84px;border-top:1px solid var(--gold);box-shadow:0 -4px 0 -3px var(--gold-2);background:var(--green-2);color:#e6dec8}
+  .foot-in{display:flex;gap:24px;flex-wrap:wrap;align-items:center;padding:38px 0 44px}
+  .foot-in .f-brand{display:flex;align-items:center;gap:16px;margin-right:auto}
+  .foot-in .logo{border-color:var(--gold-2);box-shadow:inset 0 0 0 3px var(--green-2), inset 0 0 0 4px rgba(194,161,92,.7);color:var(--gold-2)}
+  .foot-in .f-name{font-family:var(--serif);font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:#f3efe3}
+  .foot-in p{color:#a9b39b;font-size:13.5px;line-height:1.75}
+  .foot-in a{color:var(--gold-2);font-weight:600;text-decoration:none}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);z-index:90;max-width:min(92vw,500px);
+    background:var(--green-2);border:1px solid var(--gold);color:#f3efe3;
+    padding:15px 22px;border-radius:var(--radius);font-size:14.5px;text-align:center;line-height:1.55;
+    box-shadow:0 22px 44px rgba(11,42,31,.3);opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:980px){
+    .grid,.track-grid{grid-template-columns:1fr}
+    aside.summary{position:static;order:2}
+    .destino-grid{grid-template-columns:1fr}
+    .hero{grid-template-columns:1fr;gap:40px}
+    .hero-side{border-left:none;border-top:1px solid var(--line);padding:32px 0 0;flex-direction:row;align-items:flex-start;gap:36px}
+    .seal{width:132px;height:132px;flex:0 0 132px}
+    .principles{flex:1}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    header.top{position:static}
+    .ticker span{font-size:9.5px;letter-spacing:.18em;padding:2px 8px}
+    .ticker b{margin-left:14px}
+    .hero-eyebrow{font-size:10px;letter-spacing:.24em;gap:12px}
+    .hero-eyebrow::after{width:40px}
+    .top-in{gap:12px;padding:12px 0}
+    .brand-name{font-size:15px;letter-spacing:.16em}
+    .brand-sub{letter-spacing:.22em;font-size:8.5px}
+    .logo{width:42px;height:42px;flex-basis:42px;font-size:14px}
+    nav.main{order:3;width:100%;gap:0;justify-content:space-between}
+    nav.main button{padding:8px 4px;font-size:11px;letter-spacing:.12em}
+    .phone-chip{padding:8px 11px;font-size:13px;gap:6px}
+    .phone-chip svg,.dot-live{display:none}
+    .hero{padding-top:40px}
+    .hero h1{font-size:clamp(38px,11vw,52px)}
+    .hero-side{flex-direction:column;gap:26px}
+    .seal{width:118px;height:118px;flex-basis:118px}
+    .meta-chip{flex-basis:100%;padding-bottom:0}
+    .section-head{margin-top:44px}
+    .section-head h2{font-size:22px}
+    .section-head span.s-note{display:none}
+    .wizard,.track-main{padding:26px 20px}
+    .step-tab{padding:8px 8px 12px}
+    .step-tab::after{left:8px;right:8px}
+    .step-tab span{font-size:14.5px}
+    .veh{grid-template-columns:76px minmax(0,1fr);column-gap:16px;padding:18px 8px 18px 4px}
+    .veh .v-art{grid-row:1/4}
+    .veh .v-art svg{width:70px;height:34px}
+    .veh .v-note{grid-column:2;grid-row:auto;text-align:left;padding-right:0;margin-top:6px;font-size:16.5px}
+    .veh .v-name{padding-right:34px}
+    .two{grid-template-columns:1fr}
+    .eta{margin-left:0;text-align:left}
+    .actions .btn{flex:1}
+    .actions .btn.ghost{flex:0 1 auto}
+    .confirm-card{padding:38px 22px}
+    .folio{flex-wrap:wrap;justify-content:center;gap:14px}
+    .destino .t-name{padding-right:0}
+    .destino.sel::after{position:static;display:inline-block;margin-top:8px;width:max-content}
+    .block-head h2{font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" id="brandHome" aria-label="MC Transportadora, ir a reservar">
+      <span class="logo">MC</span>
+      <span>
+        <span class="brand-name">MC Transportadora</span>
+        <span class="brand-sub" style="display:block">Transporte ejecutivo · CDMX</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Secciones">
+      <button type="button" id="navBook" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+        Reservar
+      </button>
+      <button type="button" id="navDestinos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Destinos
+      </button>
+      <button type="button" id="navTrack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        Mi servicio
+      </button>
+    </nav>
+    <a class="phone-chip" id="headPhone" href="#" target="_blank" rel="noopener">
+      <span class="dot-live" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+      55 0000 0000 <small>demo</small>
+    </a>
+  </div>
+</header>
+
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in" id="tickerIn"></div></div>
+
+<!-- ===================== VISTA RESERVAR ===================== -->
+<main id="viewBook" class="view on">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-main">
+        <p class="hero-eyebrow">Transporte ejecutivo privado</p>
+        <h1>Su traslado, con puntualidad <em>y discreción.</em></h1>
+        <p class="lead"><strong>MC Transportadora</strong> es una empresa independiente de transporte ejecutivo en la Ciudad de México, al servicio de clientes particulares y corporativos. Indique su punto de recogida y su destino; nosotros nos encargamos del chofer y de la unidad. El costo se confirma por WhatsApp antes del servicio.</p>
+        <div class="hero-meta">
+          <span class="meta-chip" data-num="I">Costo confirmado <span>por WhatsApp</span></span>
+          <span class="meta-chip" data-num="II">Servicio inmediato <span>o programado</span></span>
+          <span class="meta-chip" data-num="III">Efectivo, tarjeta <span>o transferencia</span></span>
+        </div>
+      </div>
+      <aside class="hero-side" aria-label="Principios de servicio">
+        <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Sello de MC Transportadora">
+            <defs><path id="sealCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="#c2a15c" stroke-width="1"/>
+            <g class="seal-ring">
+              <text font-family="Libre Franklin, sans-serif" font-size="12.5" font-weight="600" letter-spacing="4.5" fill="currentColor">
+                <textPath href="#sealCircle">MC TRANSPORTADORA · TRANSPORTE EJECUTIVO · CDMX ·</textPath>
+              </text>
+            </g>
+            <text x="100" y="108" text-anchor="middle" font-family="Marcellus, Georgia, serif" font-size="42" letter-spacing="4" fill="#0b2a1f">MC</text>
+            <path d="M100 122 l5 7 -5 7 -5 -7 Z" fill="#9c7c3c"/>
+          </svg>
+        <ul class="principles">
+          <li><b><i>I</i>Puntualidad</b><p>Llegada anticipada al punto de recogida, en cada servicio.</p></li>
+          <li><b><i>II</i>Discreción</b><p>Trato reservado y profesional durante todo el trayecto.</p></li>
+          <li><b><i>III</i>Confirmación previa</b><p>Costo y chofer confirmados antes de iniciar el servicio.</p></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="section-head">
+      <span class="s-num">01</span>
+      <h2>Reservación</h2>
+      <span class="s-note">Atención las 24 horas</span>
+    </div>
+    <div class="grid">
+      <!-- Wizard -->
+      <section class="card wizard" id="wizard" aria-label="Reservación">
+        <div class="steps" role="tablist" aria-label="Pasos de la reservación">
+          <button type="button" class="step-tab on" data-goto="1"><b>I</b><span>Destino</span></button>
+          <button type="button" class="step-tab" data-goto="2"><b>II</b><span>Fecha</span></button>
+          <button type="button" class="step-tab" data-goto="3"><b>III</b><span>Datos y pago</span></button>
+          <button type="button" class="step-tab" data-goto="4"><b>IV</b><span>Confirmar</span></button>
+        </div>
+
+        <!-- PASO 1 -->
+        <div class="pane on" id="pane1">
+          <h2>Destino y vehículo</h2>
+          <p class="sub">Indique dónde debemos recogerle y hacia dónde se dirige. Puede buscar su destino en la lista o escribirlo directamente; el costo se confirma por WhatsApp antes del servicio.</p>
+
+          <div class="field">
+            <label class="f" for="pickupInput">Punto de recogida</label>
+            <input class="input" id="pickupInput" type="text" placeholder="Ej. Av. Insurgentes Sur 1234, Del Valle" autocomplete="street-address">
+            <p class="err" id="errPickup">Indique la dirección o el lugar de recogida.</p>
+          </div>
+
+          <div class="field">
+            <label class="f" for="destInput">Destino</label>
+            <div class="searchbox" id="searchbox">
+              <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="input" id="destInput" type="text" placeholder="Ej. Aeropuerto, Auditorio Nacional, Zócalo…" autocomplete="off" aria-label="Buscar destino">
+              <button type="button" class="clear" id="destClear" aria-label="Borrar destino">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+              <div class="suggest" id="suggest" role="listbox" aria-label="Destinos sugeridos"></div>
+            </div>
+            <div class="chips" id="popularChips" aria-label="Destinos frecuentes"></div>
+            <p class="err" id="errDest">Seleccione un destino de la lista o escriba el lugar al que se dirige.</p>
+
+            <div class="costo-note" id="costoNote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+              <div>
+                <p><strong>El costo se confirma por WhatsApp</strong> <span>al <strong>55 0000 0000</strong> (número de la demo, se sustituye por el real) antes del servicio. Continúe su reservación aquí y se lo confirmaremos antes de asignar chofer.</span></p>
+                <a class="btn wa small wa-btn" id="costoWa" href="#" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+                  Confirmar costo por WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="f">Tipo de vehículo</label>
+            <div class="vehicles" id="vehicles"></div>
+          </div>
+
+          <div class="hours-row" id="hoursRow">
+            <div class="h-txt">
+              <strong>Servicio por tiempo</strong>
+              <span id="hoursRate">Mínimo 2 horas. El chofer queda a su disposición durante todo el servicio.</span>
+            </div>
+            <div class="stepper" aria-label="Horas de servicio">
+              <button type="button" id="hoursMinus" aria-label="Quitar una hora">−</button>
+              <span class="val"><span id="hoursVal">2</span><small>horas</small></span>
+              <button type="button" id="hoursPlus" aria-label="Agregar una hora">+</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn primary" id="toStep2">
+              Continuar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- PASO 2 -->
+        <div class="pane" id="pane2">
+          <h2>Fecha, hora y pasajeros</h2>
+          <p class="sub">Programe su salida o solicite el servicio para este momento.</p>
+
+          <div class="chips" style="margin:0 0 18px" id="whenChips">
+            <button type="button" class="chip" data-when="now">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+              Salida inmediata
+            </button>
+            <button type="button" class="chip" data-when="hour">En 1 hora</button>
+            <button type="button" class="chip" data-when="tomorrow">Mañana 9:00 a.m.</button>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label class="f" for="dateInput">Fecha de salida</label>
+              <input class="input" id="dateInput" type="date">
+            </div>
+            <div class="field">
+              <label class="f" for="timeInput">Hora de salida</label>
+              <input class="input" id="timeInput" type="time">
+            </div>
+          </div>
+          <p class="err" id="errWhen">La fecha y hora ya pasaron. Seleccione un horario próximo.</p>
+
+          <div class="count-row">
+            <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.6 15.4c1.6.7 2.6 2.2 3 4.6"/></svg></span>
+            <div class="c-txt">
+              <strong>Pasajeros</strong>
+              <span id="paxHint">Sedán: hasta 3 pasajeros</span>
+            </div>
+            <div class="stepper" aria-label="Número de pasajeros">
+              <button type="button" id="paxMinus" aria-label="Quitar un pasajero">−</button>
+              <span class="val" id="paxVal">1</span>
+              <button type="button" id="paxPlus" aria-label="Agregar un pasajero">+</button>
+            </div>
+          </div>
+
+          <div class="count-row">
+            <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 12v4M15 12v4"/></svg></span>
+            <div class="c-txt">
+              <strong>Maletas grandes</strong>
+              <span>Para asignar el espacio de cajuela</span>
+            </div>
+            <div class="stepper" aria-label="Número de maletas">
+              <button type="button" id="bagMinus" aria-label="Quitar una maleta">−</button>
+              <span class="val" id="bagVal">0</span>
+              <button type="button" id="bagPlus" aria-label="Agregar una maleta">+</button>
+            </div>
+          </div>
+
+          <div class="alert" id="capAlert" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17.5h.01"/></svg>
+            <div>
+              <span id="capText"></span><br>
+              <button type="button" id="capFix">Cambiar de vehículo</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn ghost" data-back="1">Atrás</button>
+            <button type="button" class="btn primary" id="toStep3">
+              Continuar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- PASO 3 -->
+        <div class="pane" id="pane3">
+          <h2>Sus datos y forma de pago</h2>
+          <p class="sub">El chofer le buscará por su nombre en el punto de recogida. Indique un teléfono en el que podamos localizarle.</p>
+
+          <div class="field">
+            <label class="f" for="nameInput">Nombre completo</label>
+            <input class="input" id="nameInput" type="text" placeholder="Ej. María González" autocomplete="name">
+            <p class="err" id="errName">Indique el nombre de la persona que abordará.</p>
+          </div>
+          <div class="field">
+            <label class="f" for="phoneInput">Teléfono / WhatsApp</label>
+            <input class="input" id="phoneInput" type="tel" placeholder="55 1234 5678" autocomplete="tel" inputmode="tel">
+            <p class="err" id="errContact">Indique un teléfono de 10 dígitos para poder localizarle.</p>
+          </div>
+
+          <div class="field" style="margin-top:6px">
+            <label class="f">Forma de pago</label>
+            <div class="pays" id="pays">
+              <button type="button" class="pay on" data-pay="efectivo">
+                <span class="radio" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M5.5 9.5h.01M18.5 14.5h.01"/></svg>
+                <strong>Efectivo</strong>
+                <span>Se paga al chofer al concluir el servicio.</span>
+              </button>
+              <button type="button" class="pay" data-pay="tarjeta">
+                <span class="radio" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>
+                <strong>Tarjeta</strong>
+                <span>Terminal en la unidad. Se aceptan Visa, Mastercard y Amex.</span>
+              </button>
+              <button type="button" class="pay" data-pay="transferencia">
+                <span class="radio" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="m12 3 9 5H3l9-5Z"/></svg>
+                <strong>Transferencia</strong>
+                <span>Los datos se le enviarán por WhatsApp al confirmar; basta enviar su comprobante.</span>
+              </button>
+            </div>
+            <div class="pay-note" id="payNote"></div>
+          </div>
+
+          <div class="field">
+            <label class="f" for="notesInput">Notas para el chofer <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(opcional)</span></label>
+            <textarea class="input" id="notesInput" placeholder="Ej. Se requiere silla de ruedas, una parada intermedia, vuelo AM 402…"></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn ghost" data-back="2">Atrás</button>
+            <button type="button" class="btn primary" id="toStep4">
+              Revisar reservación
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- PASO 4 -->
+        <div class="pane" id="pane4">
+          <h2>Revise y confirme</h2>
+          <p class="sub">Al confirmar se genera su folio y comenzamos a asignarle chofer.</p>
+          <div class="review" id="review"></div>
+          <div class="actions">
+            <button type="button" class="btn ghost" data-back="3">Atrás</button>
+            <button type="button" class="btn primary" id="confirmBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span id="confirmLabel">Confirmar reservación</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resumen -->
+      <aside class="card summary" aria-label="Resumen del servicio">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17a2 2 0 1 0 4 0M13.5 17a2 2 0 1 0 4 0"/><path d="M3 17l1.7-6A2 2 0 0 1 6.6 9.5h10.8A2 2 0 0 1 19.3 11L21 17"/></svg>
+          Su servicio
+        </h3>
+        <div class="sum-route">
+          <div class="sum-rail"><span class="r-dot"></span><span class="r-line"></span><span class="r-dot end"></span></div>
+          <div class="sum-points">
+            <div><small>Punto de recogida</small><strong id="sumOrigin">Por indicar</strong></div>
+            <div><small>Destino</small><strong id="sumDest">Por seleccionar</strong></div>
+          </div>
+        </div>
+        <div class="sum-rows">
+          <div class="sum-row"><span>Vehículo</span><b id="sumVeh">Sedán</b></div>
+          <div class="sum-row"><span>Fecha y hora</span><b id="sumWhen">—</b></div>
+          <div class="sum-row"><span>Pasajeros</span><b id="sumPax">1</b></div>
+          <div class="sum-row"><span>Forma de pago</span><b id="sumPay">Efectivo</b></div>
+        </div>
+        <div class="sum-costo">
+          <span id="sumCostoLabel">Costo</span>
+          <div class="amount"><span id="sumCosto">Por confirmar</span><small id="sumCostoNote">por WhatsApp antes del servicio</small></div>
+        </div>
+        <p class="sum-foot" id="sumFoot">Le confirmaremos el costo por WhatsApp al 55 0000 0000 (demo) antes del servicio.</p>
+        <a class="btn wa sum-wa" id="sumWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </aside>
+    </div>
+
+    <!-- Destinos -->
+    <section class="block" id="destinos">
+      <div class="block-head">
+        <div>
+          <div class="b-title"><span class="s-num">02</span><h2>Destinos <em>frecuentes</em></h2></div>
+          <p>Seleccione un destino para reservarlo, o búsquelo en el buscador superior. El costo de cada servicio se confirma por WhatsApp antes de asignar chofer.</p>
+        </div>
+        <div class="chips" id="catChips" style="margin:0"></div>
+      </div>
+      <div class="destino-grid" id="destinoGrid"></div>
+      <p class="destino-note">
+        <strong>Grupos y destinos fuera de la lista:</strong> también los atendemos, en van o en la unidad que requiera. El costo se confirma por WhatsApp al 55 0000 0000 (número de la demo) antes del servicio.
+      </p>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== VISTA CONFIRMACIÓN ===================== -->
+<main id="viewConfirm" class="view">
+  <div class="wrap confirm-wrap">
+    <section class="card confirm-card">
+      <div class="confirm-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2 id="confirmTitle">Reservación confirmada</h2>
+      <p class="c-sub" id="confirmSub">Su servicio quedó registrado. Estamos asignando su chofer; puede seguir el estado en tiempo real.</p>
+      <div>
+        <div class="folio">
+          <span><small>Folio de confirmación</small><b id="folioVal">MC-0000</b></span>
+          <button type="button" id="copyFolio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+      </div>
+      <div class="confirm-details" id="confirmDetails"></div>
+      <div class="confirm-actions">
+        <button type="button" class="btn primary" id="goTrack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Ver seguimiento
+        </button>
+        <button type="button" class="btn" id="downloadBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+          Comprobante
+        </button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== VISTA SEGUIMIENTO ===================== -->
+<main id="viewTrack" class="view">
+  <div class="wrap">
+    <div id="trackEmpty" class="empty-track">
+      <div class="e-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17a2 2 0 1 0 4 0M13.5 17a2 2 0 1 0 4 0"/><path d="M3 17l1.7-6A2 2 0 0 1 6.6 9.5h10.8A2 2 0 0 1 19.3 11L21 17"/></svg>
+      </div>
+      <h2>Aún no hay un servicio activo</h2>
+      <p>Cuando confirme una reservación, aquí podrá ver a su chofer asignado, el vehículo, las placas y el estado del servicio en tiempo real.</p>
+      <button type="button" class="btn primary" id="emptyBook" style="flex:none;padding-left:34px;padding-right:34px">Reservar un servicio</button>
+    </div>
+
+    <div id="trackBody" style="display:none">
+      <div class="track-hero">
+        <p class="hero-eyebrow">Seguimiento en tiempo real</p>
+        <h1>Su servicio <em id="trackFolio">MC-0000</em></h1>
+      </div>
+      <div class="track-grid">
+        <section class="card track-main" aria-label="Estado del servicio">
+          <div class="status-hero">
+            <span class="s-ic" id="statusIcon"></span>
+            <div>
+              <h2 id="statusTitle">Buscando chofer</h2>
+              <p id="statusDesc"></p>
+            </div>
+            <div class="eta"><small id="etaLabel">Tiempo estimado</small><b id="etaVal">—</b></div>
+          </div>
+
+          <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+          <div class="route-track" aria-hidden="true">
+            <div class="rt-line"></div>
+            <div class="rt-car" id="rtCar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17a2 2 0 1 0 4 0M13.5 17a2 2 0 1 0 4 0"/><path d="M3 17l1.7-6A2 2 0 0 1 6.6 9.5h10.8A2 2 0 0 1 19.3 11L21 17"/></svg>
+            </div>
+          </div>
+          <div class="rt-labels">
+            <div><small>Recogida</small><b id="rtOrigin">—</b></div>
+            <div><small>Destino</small><b id="rtDest">—</b></div>
+          </div>
+
+          <div class="timeline" id="timeline"></div>
+
+          <div class="track-controls">
+            <button type="button" class="btn primary" id="advanceBtn" style="flex:1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <span id="advanceLabel">Avanzar estado</span>
+            </button>
+            <button type="button" class="btn" id="restartTrack">Reiniciar</button>
+          </div>
+
+          <div class="switch-row">
+            <p>Avance automático
+              <span>El estado avanza automáticamente cada pocos segundos, como en un servicio real.</span>
+            </p>
+            <button type="button" class="switch" id="autoSwitch" role="switch" aria-checked="false" aria-label="Avance automático del estado"><i></i></button>
+          </div>
+
+          <div id="rateBox" style="display:none;margin-top:24px">
+            <p class="side-title">¿Cómo califica su servicio?</p>
+            <div class="stars" id="stars"></div>
+            <div class="field" style="margin-bottom:12px">
+              <textarea class="input" id="rateComment" placeholder="Cuéntenos cómo fue su servicio (opcional)"></textarea>
+            </div>
+            <button type="button" class="btn primary" id="rateSend" style="width:100%">Enviar calificación</button>
+          </div>
+
+          <div class="cancel-box" id="cancelBox">
+            <p><strong>¿Desea cancelar este servicio?</strong><br><span style="color:var(--ink-2)">El chofer será liberado y el folio quedará cancelado. Podrá reservar de nuevo cuando lo desee.</span></p>
+            <div class="actions">
+              <button type="button" class="btn danger" id="cancelYes" style="flex:1">Sí, cancelar servicio</button>
+              <button type="button" class="btn" id="cancelNo">No, mantenerlo</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="track-side">
+          <section class="card" aria-label="Chofer asignado">
+            <p class="side-title">Su chofer</p>
+            <div id="driverBox"></div>
+            <div class="actions" style="margin-top:18px" id="driverActions">
+              <a class="btn small" id="callDriver" href="tel:+525500000000" style="flex:1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+                Llamar
+              </a>
+              <a class="btn wa small" id="waDriver" href="#" target="_blank" rel="noopener" style="flex:1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Código de abordaje">
+            <p class="side-title">Código de abordaje</p>
+            <div class="board-code">
+              <span class="code" id="boardCode">0000</span>
+              <p>Indique este código al chofer antes de abordar para confirmar que se trata de su servicio.</p>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Detalle del servicio">
+            <p class="side-title">Detalle</p>
+            <div class="sum-rows" style="margin-top:0;border-top:none" id="trackDetails"></div>
+            <div class="sum-costo">
+              <span id="trackCostoLabel">Costo</span>
+              <div class="amount"><span id="trackCosto">Por confirmar</span><small id="trackCostoNote">por WhatsApp antes del servicio</small></div>
+            </div>
+          </section>
+
+          <button type="button" class="btn danger" id="cancelBtn" style="width:100%">Cancelar servicio</button>
+          <button type="button" class="btn" id="newBooking" style="width:100%;display:none">Reservar otro servicio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="f-brand">
+      <span class="logo" style="width:46px;height:46px;flex-basis:46px;font-size:15px">MC</span>
+      <p><span class="f-name">MC Transportadora</span><br>Transporte ejecutivo en la Ciudad de México · Atención las 24 horas</p>
+    </div>
+    <p>Reservaciones: <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp 55 0000 0000</a> (número de la demo)<br>
+    El costo de cada servicio se confirma por WhatsApp antes del servicio.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var WA_NUMBER = "525500000000";
+  var WA_DISPLAY = "55 0000 0000";
+
+  /* ---------- Datos: destinos frecuentes de MC Transportadora ---------- */
+  var DESTINOS = [
+    {id:"auditorio",  name:"Auditorio Nacional",                 zone:"Polanco / Chapultepec", cat:"polanco"},
+    {id:"antara",     name:"Antara Polanco",                     zone:"Polanco",               cat:"polanco"},
+    {id:"antropologia",name:"Museo Nacional de Antropología",    zone:"Chapultepec",           cat:"polanco", keys:"museo antropologia chapultepec"},
+    {id:"castillo",   name:"Castillo de Chapultepec",            zone:"Chapultepec",           cat:"polanco"},
+    {id:"zonarosa",   name:"Zona Rosa",                          zone:"Cuauhtémoc",            cat:"centro"},
+    {id:"bellasartes",name:"Palacio de Bellas Artes",            zone:"Centro Histórico",      cat:"centro"},
+    {id:"zocalo",     name:"Zócalo CDMX",                        zone:"Centro Histórico",      cat:"centro", keys:"zocalo centro catedral"},
+    {id:"coyoacan",   name:"Coyoacán Centro / Museo Frida Kahlo",zone:"Coyoacán",              cat:"sur", keys:"coyoacan frida kahlo"},
+    {id:"basilica",   name:"Basílica de Guadalupe",              zone:"Gustavo A. Madero",     cat:"centro", keys:"basilica guadalupe villa"},
+    {id:"aicm-t1",    name:"Aeropuerto CDMX · Terminal 1",       zone:"Aeropuerto AICM",       cat:"aeropuerto", keys:"aeropuerto aicm terminal 1 t1 vuelo"},
+    {id:"aicm-t2",    name:"Aeropuerto CDMX · Terminal 2",       zone:"Aeropuerto AICM",       cat:"aeropuerto", keys:"aeropuerto aicm terminal 2 t2 vuelo"},
+    {id:"gnp",        name:"Estadio GNP Seguros",                zone:"Ciudad Deportiva",      cat:"eventos", keys:"estadio gnp foro sol"},
+    {id:"gnp-evento", name:"Estadio GNP Seguros · Día de evento",zone:"Ciudad Deportiva",      cat:"eventos", keys:"estadio gnp evento concierto foro sol", note:"Día de evento"},
+    {id:"azteca",     name:"Estadio Azteca",                     zone:"Santa Úrsula, Coyoacán",cat:"eventos", keys:"estadio azteca banorte futbol"},
+    {id:"arena",      name:"Arena Ciudad de México",             zone:"Azcapotzalco",          cat:"eventos",  keys:"arena ciudad de mexico"},
+    {id:"arena-evento",name:"Arena Ciudad de México · Día de evento",zone:"Azcapotzalco",      cat:"eventos", keys:"arena evento concierto", note:"Día de evento"},
+    {id:"sixflags",   name:"Six Flags México",                   zone:"Tlalpan",               cat:"sur",  keys:"six flags"},
+    {id:"santafe",    name:"Centro Comercial Santa Fe",          zone:"Santa Fe",              cat:"poniente",  keys:"santa fe centro comercial"},
+    {id:"xochimilco", name:"Xochimilco · Embarcadero Nativitas", zone:"Xochimilco",            cat:"excursiones", keys:"xochimilco trajineras nativitas"},
+    {id:"teotihuacan",name:"Pirámides de Teotihuacán",           zone:"Estado de México",      cat:"excursiones", keys:"piramides teotihuacan"},
+    {id:"transfer",   name:"Recepción en AICM (pick up)",        zone:"Aeropuerto AICM",       cat:"aeropuerto", keys:"transfer pickup pick up aeropuerto llegada recepcion", note:"Recepción con letrero a su nombre"},
+    {id:"portiempo",  name:"Servicio por tiempo",                zone:"A su disposición",      cat:"excursiones",  keys:"por tiempo horas disposicion", perHour:true, note:"Por hora · mínimo 2 horas"}
+  ];
+
+  var CATS = [
+    {id:"todos", label:"Todos"},
+    {id:"polanco", label:"Polanco y Chapultepec"},
+    {id:"centro", label:"Centro"},
+    {id:"aeropuerto", label:"Aeropuerto"},
+    {id:"eventos", label:"Estadios y eventos"},
+    {id:"sur", label:"Sur"},
+    {id:"poniente", label:"Santa Fe"},
+    {id:"excursiones", label:"Excursiones y por tiempo"}
+  ];
+
+  var VEHICLES = [
+    {id:"sedan", name:"Sedán", cap:3, bags:2, desc:"Hasta 3 pasajeros · 2 maletas grandes",
+     art:'<svg viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32h84M10 32l4.5-9.5A4 4 0 0 1 18 20h9l7-8.5A4 4 0 0 1 37 10h17a4 4 0 0 1 3 1.5L65 20h11a4 4 0 0 1 3.6 2.3L83 32"/><circle cx="26" cy="34" r="5"/><circle cx="68" cy="34" r="5"/><path d="M36 20l4.5-7h11L57 20M46 13v7"/></svg>'},
+    {id:"suv", name:"SUV", cap:6, bags:4, desc:"Hasta 6 pasajeros · 4 maletas grandes",
+     art:'<svg viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 33h84M9 33l2-13a4 4 0 0 1 4-3.4l10-.6 6-7a4 4 0 0 1 3-1.5h30a4 4 0 0 1 4 3l1.6 8.5 9.4 1a4 4 0 0 1 3.5 3L85 33"/><circle cx="26" cy="35" r="5"/><circle cx="68" cy="35" r="5"/><path d="M34 16h12v-6.5M52 16h13M34 16l-4 1"/></svg>'},
+    {id:"van", name:"Van", cap:12, bags:10, desc:"Grupos hasta 12 pasajeros · equipaje amplio",
+     art:'<svg viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34h84M10 34V13a4 4 0 0 1 4-4h44a4 4 0 0 1 3.4 1.9L72 24a4 4 0 0 1 .6 2.2V34"/><circle cx="26" cy="36" r="5"/><circle cx="68" cy="36" r="5"/><path d="M16 15h12v8H16zM32 15h12v8H32zM48 15h10l7 8H48z"/></svg>'}
+  ];
+
+  var PAY_LABEL = {efectivo:"Efectivo", tarjeta:"Tarjeta", transferencia:"Transferencia"};
+  var PAY_NOTE = {
+    efectivo:"<strong>Efectivo:</strong> se paga al chofer al concluir el servicio. Si requiere factura, solicítela por WhatsApp con su folio.",
+    tarjeta:"<strong>Tarjeta:</strong> el chofer lleva terminal en la unidad. No es necesario registrar datos de su tarjeta aquí.",
+    transferencia:"<strong>Transferencia:</strong> al confirmar se le enviarán los datos por WhatsApp; envíe su comprobante con el folio y el servicio quedará liquidado."
+  };
+
+  var DRIVERS = {
+    sedan:{name:"Ricardo Méndez", initials:"RM", car:"Toyota Camry · Gris", plate:"NEX-482-A", trips:"4.9 · 1,240 servicios"},
+    suv:{name:"Alejandro Torres", initials:"AT", car:"Chevrolet Suburban · Negra", plate:"PXT-731-B", trips:"5.0 · 980 servicios"},
+    van:{name:"Miguel Ángel Ruiz", initials:"MR", car:"Toyota Hiace · Blanca", plate:"KLM-205-C", trips:"4.9 · 760 servicios"}
+  };
+
+  /* ---------- Estado ---------- */
+  var state = {
+    step:1,
+    pickup:"",          // punto de recogida (texto libre del cliente)
+    dest:null,          // objeto de DESTINOS o null
+    destFree:"",        // texto libre fuera de lista
+    vehicle:"sedan",
+    hours:2,
+    pax:1,
+    bags:0,
+    pay:"efectivo",
+    cat:"todos",
+    booking:null,       // reserva confirmada
+    trackIndex:0,
+    trackTimes:{},
+    auto:false,
+    autoTimer:null,
+    cancelled:false,
+    rating:0
+  };
+
+  /* ---------- Utilidades ---------- */
+  function $(id){ return document.getElementById(id); }
+  function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(); }
+  function veh(){ for(var i=0;i<VEHICLES.length;i++) if(VEHICLES[i].id===state.vehicle) return VEHICLES[i]; return VEHICLES[0]; }
+  function pickupName(){ return state.pickup.trim(); }
+  function destName(){
+    if(state.dest) return state.dest.name;
+    if(state.destFree) return state.destFree;
+    return "";
+  }
+  function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function fmtWhen(){
+    var d=$("dateInput").value, t=$("timeInput").value;
+    if(!d || !t) return "—";
+    var dt=new Date(d+"T"+t+":00");
+    if(isNaN(dt)) return "—";
+    var dias=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+    var meses=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+    var h=dt.getHours(), ampm=h>=12?"p.m.":"a.m.", h12=h%12; if(h12===0)h12=12;
+    var hoy=new Date(); hoy.setHours(0,0,0,0);
+    var dia=new Date(dt); dia.setHours(0,0,0,0);
+    var diff=Math.round((dia-hoy)/86400000);
+    var diaTxt = diff===0 ? "Hoy" : diff===1 ? "Mañana" : dias[dt.getDay()]+" "+dt.getDate()+" "+meses[dt.getMonth()];
+    return diaTxt+" · "+h12+":"+pad(dt.getMinutes())+" "+ampm;
+  }
+  function setWhen(dateObj){
+    $("dateInput").value = dateObj.getFullYear()+"-"+pad(dateObj.getMonth()+1)+"-"+pad(dateObj.getDate());
+    $("timeInput").value = pad(dateObj.getHours())+":"+pad(dateObj.getMinutes());
+    refreshSummary();
+  }
+
+  /* ---------- Cinta de servicios ---------- */
+  (function(){
+    var items=["Aeropuerto","Eventos","Excursiones","Servicio por tiempo","Grupos en van","Atención las 24 horas"];
+    var html=items.map(function(t){ return "<span>"+t+"<b>◆</b></span>"; }).join("");
+    $("tickerIn").innerHTML=html;
+  })();
+
+  /* ---------- Vistas ---------- */
+  function showView(name){
+    ["viewBook","viewConfirm","viewTrack"].forEach(function(v){ $(v).classList.toggle("on", v===name); });
+    $("navBook").classList.toggle("active", name==="viewBook");
+    $("navDestinos").classList.remove("active");
+    $("navTrack").classList.toggle("active", name==="viewTrack" || name==="viewConfirm");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  $("navBook").addEventListener("click", function(){ showView("viewBook"); });
+  $("brandHome").addEventListener("click", function(e){ e.preventDefault(); showView("viewBook"); });
+  $("navDestinos").addEventListener("click", function(){
+    showView("viewBook");
+    setTimeout(function(){ $("destinos").scrollIntoView({behavior:"smooth"}); }, 60);
+  });
+  $("navTrack").addEventListener("click", function(){ showView("viewTrack"); });
+  $("emptyBook").addEventListener("click", function(){ showView("viewBook"); });
+
+  /* ---------- Buscador de destino ---------- */
+  var destInput=$("destInput"), suggest=$("suggest"), searchbox=$("searchbox");
+
+  function matches(q){
+    q=norm(q);
+    if(!q) return DESTINOS.slice();
+    return DESTINOS.filter(function(d){
+      return norm(d.name+" "+d.zone+" "+(d.keys||"")).indexOf(q)>-1 ||
+        q.split(/\s+/).every(function(w){ return norm(d.name+" "+d.zone+" "+(d.keys||"")).indexOf(w)>-1; });
+    });
+  }
+  function renderSuggest(){
+    var q=destInput.value;
+    var list=matches(q).slice(0,8);
+    if(!list.length){
+      suggest.innerHTML='<div class="s-none">“'+escapeHtml(q)+'” no está en la lista de destinos frecuentes. Puede continuar con ese destino y le confirmamos el costo por WhatsApp antes del servicio.</div>';
+    }else{
+      suggest.innerHTML=list.map(function(d){
+        return '<button type="button" role="option" data-dest="'+d.id+'">'+
+          '<span><span class="s-name">'+d.name+'</span><br><span class="s-zone">'+d.zone+(d.note?" · "+d.note:"")+'</span></span>'+
+          '<span class="s-go">Seleccionar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
+      }).join("");
+      Array.prototype.forEach.call(suggest.querySelectorAll("button[data-dest]"), function(b){
+        b.addEventListener("click", function(){ selectDest(b.getAttribute("data-dest"), true); });
+      });
+    }
+    suggest.classList.add("open");
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  function selectDest(id, fromSearch){
+    var d=null;
+    DESTINOS.forEach(function(x){ if(x.id===id) d=x; });
+    if(!d) return;
+    state.dest=d; state.destFree="";
+    destInput.value=d.name;
+    searchbox.classList.add("has-text");
+    suggest.classList.remove("open");
+    $("errDest").classList.remove("show");
+    renderVehicles(); renderDestinos(); refreshSummary();
+    if(fromSearch) toast("Destino seleccionado: "+d.name+" · El costo se confirma por WhatsApp.");
+  }
+  function clearDest(){
+    state.dest=null; state.destFree="";
+    destInput.value="";
+    searchbox.classList.remove("has-text");
+    renderVehicles(); renderDestinos(); refreshSummary();
+  }
+  destInput.addEventListener("input", function(){
+    var q=destInput.value;
+    searchbox.classList.toggle("has-text", q.length>0);
+    // Si el texto ya no coincide con el destino elegido, pasa a texto libre
+    if(state.dest && norm(q)!==norm(state.dest.name)){ state.dest=null; }
+    state.destFree = state.dest ? "" : q.trim();
+    renderSuggest();
+    renderVehicles(); renderDestinos(); refreshSummary();
+  });
+  destInput.addEventListener("focus", renderSuggest);
+  document.addEventListener("click", function(e){
+    if(!searchbox.contains(e.target)) suggest.classList.remove("open");
+  });
+  destInput.addEventListener("keydown", function(e){
+    if(e.key==="Enter"){
+      e.preventDefault();
+      var list=matches(destInput.value);
+      if(list.length && !state.dest) selectDest(list[0].id, true);
+      suggest.classList.remove("open");
+    }
+    if(e.key==="Escape") suggest.classList.remove("open");
+  });
+  $("destClear").addEventListener("click", function(){ clearDest(); destInput.focus(); });
+  $("pickupInput").addEventListener("input", function(){
+    state.pickup=this.value;
+    if(pickupName().length>=3) $("errPickup").classList.remove("show");
+    refreshSummary();
+  });
+
+  // Destinos frecuentes
+  ["aicm-t2","auditorio","zocalo","teotihuacan"].forEach(function(id){
+    var d=DESTINOS.filter(function(x){return x.id===id;})[0];
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=d.name.replace(" · Terminal 2"," T2");
+    b.addEventListener("click", function(){ selectDest(id,true); });
+    $("popularChips").appendChild(b);
+  });
+
+  /* ---------- Vehículos ---------- */
+  function vehNoteHtml(v){
+    if(state.dest && state.dest.perHour)
+      return '<div class="v-note">'+state.hours+' horas<small>costo por confirmar por WhatsApp</small></div>';
+    return '<div class="v-note">Costo por confirmar<small>por WhatsApp antes del servicio</small></div>';
+  }
+  function renderVehicles(){
+    $("vehicles").innerHTML = VEHICLES.map(function(v){
+      return '<button type="button" class="veh'+(state.vehicle===v.id?" on":"")+'" data-veh="'+v.id+'" aria-pressed="'+(state.vehicle===v.id)+'">'+
+        '<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>'+
+        '<span class="v-art">'+v.art+'</span>'+
+        '<span class="v-name">'+v.name+'</span>'+
+        '<span class="v-cap">'+v.desc+'</span>'+
+        vehNoteHtml(v)+
+      '</button>';
+    }).join("");
+    Array.prototype.forEach.call($("vehicles").querySelectorAll("[data-veh]"), function(b){
+      b.addEventListener("click", function(){
+        state.vehicle=b.getAttribute("data-veh");
+        renderVehicles(); refreshSummary(); checkCapacity();
+        if(state.vehicle==="van") toast("Van seleccionada. El costo se confirma por WhatsApp antes del servicio.");
+      });
+    });
+    var showHours = state.dest && state.dest.perHour;
+    $("hoursRow").classList.toggle("show", !!showHours);
+    if(showHours){
+      $("hoursRate").textContent = "Mínimo 2 horas en "+veh().name+". El chofer queda a su disposición durante todo el servicio y el costo se confirma por WhatsApp antes del servicio.";
+    }
+    $("hoursVal").textContent=state.hours;
+    $("hoursMinus").disabled = state.hours<=2;
+    $("hoursPlus").disabled = state.hours>=12;
+  }
+  $("hoursMinus").addEventListener("click", function(){ if(state.hours>2){state.hours--; renderVehicles(); refreshSummary();} });
+  $("hoursPlus").addEventListener("click", function(){ if(state.hours<12){state.hours++; renderVehicles(); refreshSummary();} });
+
+  /* ---------- Destinos ---------- */
+  function renderCats(){
+    $("catChips").innerHTML = CATS.map(function(c){
+      return '<button type="button" class="chip'+(state.cat===c.id?" on":"")+'" data-cat="'+c.id+'">'+c.label+'</button>';
+    }).join("");
+    Array.prototype.forEach.call($("catChips").querySelectorAll("[data-cat]"), function(b){
+      b.addEventListener("click", function(){ state.cat=b.getAttribute("data-cat"); renderCats(); renderDestinos(); });
+    });
+  }
+  function renderDestinos(){
+    var list = DESTINOS.filter(function(d){ return state.cat==="todos" || d.cat===state.cat; });
+    if(!list.length){
+      $("destinoGrid").innerHTML='<div class="destino-empty">No hay destinos en esta categoría.</div>';
+      return;
+    }
+    $("destinoGrid").innerHTML = list.map(function(d, idx){
+      return '<button type="button" class="destino'+(state.dest&&state.dest.id===d.id?" sel":"")+'" data-destino="'+d.id+'">'+
+        '<span class="t-num">'+(idx+1<10?"0":"")+(idx+1)+'</span>'+
+        '<span class="t-zone">'+d.zone+'</span>'+
+        '<span class="t-name">'+d.name+'</span>'+
+        (d.note?'<span class="t-note">'+d.note+'</span>':'')+
+        '<span class="t-foot">'+
+          '<span class="t-costo">Costo por confirmar por WhatsApp</span>'+
+          '<span class="t-go">Reservar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'+
+        '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call($("destinoGrid").querySelectorAll("[data-destino]"), function(b){
+      b.addEventListener("click", function(){
+        selectDest(b.getAttribute("data-destino"), false);
+        gotoStep(1);
+        $("wizard").scrollIntoView({behavior:"smooth", block:"start"});
+        toast("Destino seleccionado: "+destName());
+      });
+    });
+  }
+
+  /* ---------- Resumen en vivo ---------- */
+  function refreshSummary(){
+    $("sumOrigin").textContent = pickupName() || "Por indicar";
+    $("sumDest").textContent = destName() || "Por seleccionar";
+    $("sumVeh").textContent = veh().name + (state.dest && state.dest.perHour ? " · "+state.hours+" h" : "");
+    $("sumWhen").textContent = fmtWhen();
+    $("sumPax").textContent = state.pax + (state.pax===1?" pasajero":" pasajeros") + (state.bags? " · "+state.bags+(state.bags===1?" maleta":" maletas"):"");
+    $("sumPay").textContent = PAY_LABEL[state.pay];
+    $("sumCostoLabel").textContent = "Costo";
+    $("sumCosto").textContent = "Por confirmar";
+    $("sumCostoNote").textContent = "por WhatsApp antes del servicio";
+    $("sumFoot").textContent = "Le confirmaremos el costo por WhatsApp al "+WA_DISPLAY+" (demo) antes del servicio y de asignar chofer.";
+    // Nota de costo: aparece en cuanto hay destino elegido o escrito
+    $("costoNote").classList.toggle("show", destName().length>=3);
+    var qText = "Hola MC Transportadora, deseo confirmar el costo de un servicio desde "+(pickupName()||"mi punto de recogida")+
+      (destName() ? " a "+destName() : "")+" en "+veh().name.toLowerCase()+
+      ", "+state.pax+(state.pax===1?" pasajero":" pasajeros")+", "+fmtWhen()+". ¿Podrían confirmarme el costo?";
+    $("costoWa").href = waLink(qText);
+    $("sumWa").href = waLink("Hola MC Transportadora, deseo consultar sobre un servicio"+
+      (destName() ? " a "+destName() : "")+(pickupName() ? " saliendo de "+pickupName() : "")+".");
+    $("paxHint").textContent = veh().name+": hasta "+veh().cap+" pasajeros";
+  }
+
+  /* ---------- Pasajeros / maletas / capacidad ---------- */
+  function checkCapacity(){
+    var v=veh(), over = state.pax>v.cap;
+    $("capAlert").classList.toggle("show", over);
+    if(over){
+      var next = state.pax<=6 ? "SUV (hasta 6 pasajeros)" : "Van (hasta 12 pasajeros)";
+      $("capText").textContent = "Son "+state.pax+" pasajeros y el "+v.name.toLowerCase()+" admite hasta "+v.cap+". Le recomendamos "+next+".";
+      $("capFix").textContent = "Cambiar a "+(state.pax<=6?"SUV":"Van");
+    }
+    return !over;
+  }
+  function renderCounts(){
+    $("paxVal").textContent=state.pax;
+    $("bagVal").textContent=state.bags;
+    $("paxMinus").disabled=state.pax<=1;
+    $("paxPlus").disabled=state.pax>=12;
+    $("bagMinus").disabled=state.bags<=0;
+    $("bagPlus").disabled=state.bags>=12;
+    checkCapacity(); refreshSummary();
+  }
+  $("paxMinus").addEventListener("click", function(){ if(state.pax>1){state.pax--; renderCounts();} });
+  $("paxPlus").addEventListener("click", function(){ if(state.pax<12){state.pax++; renderCounts();} });
+  $("bagMinus").addEventListener("click", function(){ if(state.bags>0){state.bags--; renderCounts();} });
+  $("bagPlus").addEventListener("click", function(){ if(state.bags<12){state.bags++; renderCounts();} });
+  $("capFix").addEventListener("click", function(){
+    state.vehicle = state.pax<=6 ? "suv" : "van";
+    renderVehicles(); renderCounts();
+    toast("Vehículo cambiado a "+veh().name+".");
+  });
+
+  /* ---------- Cuándo ---------- */
+  Array.prototype.forEach.call($("whenChips").querySelectorAll("[data-when]"), function(b){
+    b.addEventListener("click", function(){
+      var now=new Date(), kind=b.getAttribute("data-when");
+      Array.prototype.forEach.call($("whenChips").children, function(c){ c.classList.remove("on"); });
+      b.classList.add("on");
+      if(kind==="now") setWhen(new Date(now.getTime()+20*60000));
+      if(kind==="hour") setWhen(new Date(now.getTime()+60*60000));
+      if(kind==="tomorrow"){ var t=new Date(now); t.setDate(t.getDate()+1); t.setHours(9,0,0,0); setWhen(t); }
+      $("errWhen").classList.remove("show");
+      toast("Salida: "+fmtWhen());
+    });
+  });
+  $("dateInput").addEventListener("change", refreshSummary);
+  $("timeInput").addEventListener("change", refreshSummary);
+
+  /* ---------- Pago ---------- */
+  function renderPay(){
+    Array.prototype.forEach.call($("pays").querySelectorAll("[data-pay]"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-pay")===state.pay);
+    });
+    $("payNote").innerHTML = PAY_NOTE[state.pay];
+    refreshSummary();
+  }
+  Array.prototype.forEach.call($("pays").querySelectorAll("[data-pay]"), function(b){
+    b.addEventListener("click", function(){
+      state.pay=b.getAttribute("data-pay");
+      renderPay();
+    });
+  });
+
+  /* ---------- Navegación de pasos ---------- */
+  function gotoStep(n, scroll){
+    state.step=n;
+    [1,2,3,4].forEach(function(i){
+      $("pane"+i).classList.toggle("on", i===n);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".step-tab"), function(t){
+      var s=parseInt(t.getAttribute("data-goto"),10);
+      t.classList.toggle("on", s===n);
+      t.classList.toggle("done", s<n);
+    });
+    if(n===4) renderReview();
+    refreshSummary();
+    if(scroll!==false){
+      var w=$("wizard");
+      var y=w.getBoundingClientRect().top + window.pageYOffset - 118;
+      window.scrollTo({top:Math.max(0,y), behavior:"smooth"});
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".step-tab"), function(t){
+    t.addEventListener("click", function(){
+      var target=parseInt(t.getAttribute("data-goto"),10);
+      if(target<state.step) gotoStep(target);
+      else if(target===state.step) return;
+      else toast("Complete este paso para continuar.");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function(b){
+    b.addEventListener("click", function(){ gotoStep(parseInt(b.getAttribute("data-back"),10)); });
+  });
+
+  function validStep1(){
+    var okPickup = pickupName().length>=3;
+    var okDest = !!state.dest || state.destFree.length>=3;
+    $("errPickup").classList.toggle("show", !okPickup);
+    $("errDest").classList.toggle("show", !okDest);
+    if(!okPickup){ $("pickupInput").focus(); return false; }
+    if(!okDest){ destInput.focus(); return false; }
+    return true;
+  }
+  function validStep2(){
+    var d=$("dateInput").value, t=$("timeInput").value;
+    var dt=new Date(d+"T"+t+":00");
+    var okTime = d && t && !isNaN(dt) && dt.getTime() > Date.now()-10*60000;
+    $("errWhen").classList.toggle("show", !okTime);
+    if(!okTime) return false;
+    if(!checkCapacity()){ toast("Ajuste el vehículo o el número de pasajeros."); return false; }
+    return true;
+  }
+  function validStep3(){
+    var name=$("nameInput").value.trim();
+    var phone=$("phoneInput").value.replace(/\D/g,"");
+    var okName=name.length>=3;
+    var okContact=phone.length>=10;
+    $("errName").classList.toggle("show", !okName);
+    $("errContact").classList.toggle("show", !okContact);
+    if(!okName){ $("nameInput").focus(); return false; }
+    if(!okContact){ $("phoneInput").focus(); return false; }
+    return true;
+  }
+  $("toStep2").addEventListener("click", function(){ if(validStep1()) gotoStep(2); });
+  $("toStep3").addEventListener("click", function(){ if(validStep2()) gotoStep(3); });
+  $("toStep4").addEventListener("click", function(){ if(validStep3()) gotoStep(4); });
+
+  function renderReview(){
+    var costo = "Se confirma por WhatsApp antes del servicio";
+    var name=$("nameInput").value.trim(), phone=$("phoneInput").value.trim(), notes=$("notesInput").value.trim();
+    $("review").innerHTML =
+      group("Servicio",1,
+        "<strong>"+escapeHtml(pickupName())+" → "+escapeHtml(destName())+"</strong><br>"+
+        "<span>"+veh().name+(state.dest&&state.dest.perHour?" · "+state.hours+" horas":"")+" · Costo: </span><strong>"+costo+"</strong>")+
+      group("Fecha y pasajeros",2,
+        "<strong>"+fmtWhen()+"</strong><br><span>"+state.pax+(state.pax===1?" pasajero":" pasajeros")+
+        (state.bags?" · "+state.bags+(state.bags===1?" maleta grande":" maletas grandes"):" · Sin maletas grandes")+"</span>")+
+      group("Datos y pago",3,
+        "<strong>"+escapeHtml(name)+"</strong><span>"+
+        (phone?" · Tel. "+escapeHtml(phone):"")+
+        "<br>Pago: </span><strong>"+PAY_LABEL[state.pay]+"</strong>"+
+        (notes?"<br><span>Notas: "+escapeHtml(notes)+"</span>":""));
+    Array.prototype.forEach.call($("review").querySelectorAll("[data-edit]"), function(b){
+      b.addEventListener("click", function(){ gotoStep(parseInt(b.getAttribute("data-edit"),10)); });
+    });
+    $("confirmLabel").textContent = "Confirmar reservación";
+    function group(title,step,html){
+      return '<div class="r-group"><div class="r-head"><b>'+title+'</b>'+
+        '<button type="button" data-edit="'+step+'">Editar</button></div><p>'+html+'</p></div>';
+    }
+  }
+
+  /* ---------- Confirmación ---------- */
+  function makeFolio(){
+    var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", out="";
+    for(var i=0;i<4;i++) out+=chars[Math.floor(Math.random()*chars.length)];
+    return "MC-"+out;
+  }
+  $("confirmBtn").addEventListener("click", function(){
+    if(!validStep1()){ gotoStep(1); return; }
+    if(!validStep2()){ gotoStep(2); return; }
+    if(!validStep3()){ gotoStep(3); return; }
+    state.booking={
+      folio:makeFolio(),
+      pickup:pickupName(),
+      dest:destName(),
+      vehicle:state.vehicle,
+      vehicleName:veh().name,
+      hours:(state.dest&&state.dest.perHour)?state.hours:null,
+      when:fmtWhen(),
+      pax:state.pax, bags:state.bags,
+      name:$("nameInput").value.trim(),
+      phone:$("phoneInput").value.trim(),
+      pay:state.pay,
+      notes:$("notesInput").value.trim(),
+      boardCode:String(Math.floor(1000+Math.random()*9000))
+    };
+    state.trackIndex=0; state.trackTimes={0:new Date()}; state.cancelled=false; state.rating=0;
+    stopAuto();
+    renderConfirm();
+    renderTrack();
+    showView("viewConfirm");
+  });
+
+  function detailRows(b){
+    var rows=[
+      ["Punto de recogida", b.pickup],
+      ["Destino", b.dest],
+      ["Fecha y hora", b.when],
+      ["Vehículo", b.vehicleName+(b.hours?" · "+b.hours+" horas":"")],
+      ["Pasajeros", b.pax+(b.bags?" · "+b.bags+(b.bags===1?" maleta":" maletas"):"")],
+      ["A nombre de", b.name],
+      ["Forma de pago", PAY_LABEL[b.pay]]
+    ];
+    if(b.notes) rows.push(["Notas", b.notes]);
+    return rows.map(function(r){
+      return '<div class="sum-row"><span>'+r[0]+'</span><b>'+escapeHtml(String(r[1]))+'</b></div>';
+    }).join("");
+  }
+  function renderConfirm(){
+    var b=state.booking;
+    $("confirmTitle").textContent = "Reservación confirmada";
+    $("confirmSub").textContent = "Su servicio quedó registrado. Le confirmaremos el costo por WhatsApp al "+WA_DISPLAY+" (demo) antes del servicio y estamos asignando su chofer; puede seguir el estado en tiempo real.";
+    $("folioVal").textContent=b.folio;
+    $("confirmDetails").innerHTML = detailRows(b)+
+      '<div class="sum-row"><span>Costo</span><b style="color:var(--green)">Se confirma por WhatsApp antes del servicio</b></div>';
+  }
+  $("copyFolio").addEventListener("click", function(){
+    var folio=state.booking?state.booking.folio:"";
+    function done(){ toast("Folio "+folio+" copiado."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(folio).then(done, function(){ toast("Su folio es "+folio); });
+    }else toast("Su folio es "+folio);
+  });
+  $("goTrack").addEventListener("click", function(){ showView("viewTrack"); });
+  $("downloadBtn").addEventListener("click", function(){
+    var b=state.booking; if(!b) return;
+    var txt=[
+      "MC TRANSPORTADORA",
+      "Comprobante de reservación",
+      "--------------------------------",
+      "Folio: "+b.folio,
+      "Código de abordaje: "+b.boardCode,
+      "Punto de recogida: "+b.pickup,
+      "Destino: "+b.dest,
+      "Fecha y hora: "+b.when,
+      "Vehículo: "+b.vehicleName+(b.hours?" · "+b.hours+" horas":""),
+      "Pasajeros: "+b.pax+(b.bags?" · Maletas grandes: "+b.bags:""),
+      "A nombre de: "+b.name,
+      b.phone?"Teléfono: "+b.phone:"",
+      "Forma de pago: "+PAY_LABEL[b.pay],
+      "Costo: se confirma por WhatsApp antes del servicio",
+      b.notes?"Notas: "+b.notes:"",
+      "--------------------------------",
+      "Reservaciones: WhatsApp "+WA_DISPLAY+" (número de la demo)"
+    ].filter(Boolean).join("\n");
+    var blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="MC-reservacion-"+b.folio+".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    toast("Comprobante descargado.");
+  });
+
+  /* ---------- Seguimiento ---------- */
+  var ICONS={
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+    user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-3.8 4-5.5 7.5-5.5s6.5 1.7 7.5 5.5"/></svg>',
+    car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17a2 2 0 1 0 4 0M13.5 17a2 2 0 1 0 4 0"/><path d="M3 17l1.7-6A2 2 0 0 1 6.6 9.5h10.8A2 2 0 0 1 19.3 11L21 17"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+    route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1.5"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    star:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8L12 3Z"/></svg>'
+  };
+  function trackStates(b){
+    var d=DRIVERS[b.vehicle];
+    return [
+      {icon:"search", title:"Asignación de chofer", eta:"1–2 min", etaLabel:"Asignación en",
+       desc:"Estamos asignando el "+b.vehicleName.toLowerCase()+" más cercano a su punto de recogida.",
+       tl:"Recibimos su reservación y buscamos chofer disponible."},
+      {icon:"user", title:"Chofer asignado", eta:"6 min", etaLabel:"Llega en",
+       desc:d.name+" aceptó su servicio y se prepara para dirigirse a "+b.pickup+".",
+       tl:d.name+" · "+d.car+" · Placas "+d.plate},
+      {icon:"car", title:"Chofer en trayecto", eta:"4 min", etaLabel:"Llega en",
+       desc:"Su chofer se dirige al punto de recogida. Tenga a la mano su código de abordaje.",
+       tl:"En trayecto hacia "+b.pickup+"."},
+      {icon:"pin", title:"Su chofer ha llegado", eta:"Ahora", etaLabel:"Abordaje",
+       desc:"Le espera en "+b.pickup+". Indique su nombre y el código de abordaje antes de abordar.",
+       tl:"En el punto de encuentro: "+b.pickup+"."},
+      {icon:"route", title:"En servicio", eta:"En ruta", etaLabel:"Estado",
+       desc:"Se encuentran en camino a "+b.dest+". Que tenga un buen viaje.",
+       tl:"Servicio en curso hacia "+b.dest+"."},
+      {icon:"check", title:"Servicio completado", eta:"Listo", etaLabel:"Estado",
+       desc:"Han llegado a "+b.dest+". "+(b.pay==="transferencia"?"Si aún no ha enviado su comprobante, envíelo por WhatsApp con su folio.":b.pay==="tarjeta"?"Puede pagar con tarjeta en la terminal de la unidad.":"Puede pagar en efectivo al chofer."),
+       tl:"Servicio finalizado en "+b.dest+"."}
+    ];
+  }
+  function fmtClock(dt){
+    if(!dt) return "";
+    var h=dt.getHours(), ampm=h>=12?"p.m.":"a.m.", h12=h%12; if(h12===0)h12=12;
+    return h12+":"+pad(dt.getMinutes())+" "+ampm;
+  }
+  function renderTrack(){
+    var b=state.booking;
+    $("trackEmpty").style.display = b ? "none" : "block";
+    $("trackBody").style.display = b ? "block" : "none";
+    if(!b) return;
+    var states=trackStates(b), i=state.trackIndex, d=DRIVERS[b.vehicle];
+    $("trackFolio").textContent=b.folio;
+    $("rtOrigin").textContent=b.pickup;
+    $("rtDest").textContent=b.dest;
+    $("boardCode").textContent=b.boardCode;
+    $("trackDetails").innerHTML=detailRows(b);
+    $("trackCostoLabel").textContent="Costo";
+    $("trackCosto").textContent="Por confirmar";
+    $("trackCostoNote").textContent="por WhatsApp antes del servicio · "+PAY_LABEL[b.pay];
+    $("waDriver").href=waLink("Hola, soy "+b.name+". Mi servicio MC es el folio "+b.folio+" a "+b.dest+".");
+
+    if(state.cancelled){
+      $("statusIcon").innerHTML=ICONS.x;
+      $("statusTitle").textContent="Servicio cancelado";
+      $("statusDesc").textContent="El folio "+b.folio+" quedó cancelado y el chofer fue liberado. Podrá reservar de nuevo cuando lo desee.";
+      $("etaLabel").textContent="Estado"; $("etaVal").textContent="Cancelado";
+      $("progressBar").style.width="0%";
+      $("rtCar").style.left="0%";
+      $("timeline").innerHTML='<div class="tl-item now"><span class="tl-dot">'+ICONS.x+'</span><div class="tl-txt"><b>Cancelado por el cliente</b><p>Su folio ya no está activo.</p></div><span class="tl-time">'+fmtClock(state.trackTimes.cancelled)+'</span></div>';
+      $("driverBox").innerHTML='<p class="driver-wait">Ya no hay chofer asignado a este folio.</p>';
+      $("driverActions").style.display="none";
+      $("advanceBtn").disabled=true;
+      $("advanceLabel").textContent="Servicio cancelado";
+      $("cancelBtn").style.display="none";
+      $("newBooking").style.display="block";
+      $("rateBox").style.display="none";
+      $("cancelBox").classList.remove("show");
+      return;
+    }
+
+    var s=states[i];
+    $("statusIcon").innerHTML=ICONS[s.icon];
+    $("statusTitle").textContent=s.title;
+    $("statusDesc").textContent=s.desc;
+    $("etaLabel").textContent=s.etaLabel;
+    $("etaVal").textContent=s.eta;
+    $("progressBar").style.width=(i/(states.length-1)*100)+"%";
+    $("rtCar").style.left=(4 + i/(states.length-1)*92)+"%";
+
+    $("timeline").innerHTML=states.map(function(st,idx){
+      var cls=idx<i?"done":idx===i?"now":"";
+      var icon=idx<i?ICONS.check:ICONS[st.icon];
+      return '<div class="tl-item '+cls+'"><span class="tl-dot">'+icon+'</span>'+
+        '<div class="tl-txt"><b>'+st.title+'</b><p>'+st.tl+'</p></div>'+
+        '<span class="tl-time">'+fmtClock(state.trackTimes[idx])+'</span></div>';
+    }).join("");
+
+    if(i===0){
+      $("driverBox").innerHTML='<p class="driver-wait">En cuanto un chofer acepte, aquí verá su nombre, el vehículo y las placas.</p>';
+      $("driverActions").style.display="none";
+    }else{
+      $("driverBox").innerHTML=
+        '<div class="driver"><span class="avatar">'+d.initials+'</span><span>'+
+        '<b>'+d.name+'</b>'+
+        '<span>'+d.car+' · '+b.vehicleName+'</span>'+
+        '<span>Calificación '+d.trips+'</span>'+
+        '<span class="plate">'+d.plate+'</span>'+
+        '<span style="margin-top:6px;font-size:12px;color:var(--muted)">Datos del chofer de la demo</span>'+
+        '</span></div>';
+      $("driverActions").style.display="flex";
+    }
+
+    var last=i>=states.length-1;
+    $("advanceBtn").disabled=last;
+    $("advanceLabel").textContent=last?"Servicio completado":"Avanzar estado";
+    $("cancelBtn").style.display=(i>=4)?"none":"block";
+    $("newBooking").style.display=last?"block":"none";
+    $("rateBox").style.display=last?"block":"none";
+    renderStars();
+  }
+  function advance(){
+    var b=state.booking; if(!b||state.cancelled) return;
+    var max=trackStates(b).length-1;
+    if(state.trackIndex>=max){ stopAuto(); return; }
+    state.trackIndex++;
+    state.trackTimes[state.trackIndex]=new Date();
+    renderTrack();
+    var s=trackStates(b)[state.trackIndex];
+    toast(s.title+(state.trackIndex===1?" · "+DRIVERS[b.vehicle].name+" · "+DRIVERS[b.vehicle].plate:""));
+    if(state.trackIndex>=max) stopAuto();
+  }
+  $("advanceBtn").addEventListener("click", advance);
+  $("restartTrack").addEventListener("click", function(){
+    if(!state.booking) return;
+    stopAuto();
+    state.trackIndex=0; state.trackTimes={0:new Date()}; state.cancelled=false; state.rating=0;
+    $("rateComment").value="";
+    renderTrack();
+    toast("Seguimiento reiniciado: asignación de chofer.");
+  });
+  function stopAuto(){
+    state.auto=false;
+    clearInterval(state.autoTimer); state.autoTimer=null;
+    var sw=$("autoSwitch");
+    sw.classList.remove("on"); sw.setAttribute("aria-checked","false");
+  }
+  $("autoSwitch").addEventListener("click", function(){
+    if(!state.booking||state.cancelled){ toast("Primero confirme una reservación."); return; }
+    if(state.auto){ stopAuto(); toast("Avance automático detenido."); return; }
+    if(state.trackIndex>=5){ toast("El servicio ya está completado."); return; }
+    state.auto=true;
+    this.classList.add("on"); this.setAttribute("aria-checked","true");
+    toast("Avance automático activado.");
+    state.autoTimer=setInterval(advance, 3400);
+  });
+  $("cancelBtn").addEventListener("click", function(){
+    $("cancelBox").classList.add("show");
+    $("cancelBox").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  $("cancelNo").addEventListener("click", function(){ $("cancelBox").classList.remove("show"); });
+  $("cancelYes").addEventListener("click", function(){
+    stopAuto();
+    state.cancelled=true;
+    state.trackTimes.cancelled=new Date();
+    renderTrack();
+    toast("Servicio "+state.booking.folio+" cancelado.");
+  });
+  $("newBooking").addEventListener("click", function(){
+    stopAuto();
+    showView("viewBook");
+    gotoStep(1);
+    toast("Reserve su siguiente servicio.");
+  });
+
+  /* ---------- Calificación ---------- */
+  function renderStars(){
+    $("stars").innerHTML=[1,2,3,4,5].map(function(n){
+      return '<button type="button" data-star="'+n+'" class="'+(n<=state.rating?"on":"")+'" aria-label="Calificar con '+n+(n===1?" estrella":" estrellas")+'">'+ICONS.star+'</button>';
+    }).join("");
+    Array.prototype.forEach.call($("stars").querySelectorAll("[data-star]"), function(b){
+      b.addEventListener("click", function(){
+        state.rating=parseInt(b.getAttribute("data-star"),10);
+        renderStars();
+      });
+    });
+  }
+  $("rateSend").addEventListener("click", function(){
+    if(!state.rating){ toast("Seleccione las estrellas para calificar."); return; }
+    toast("Gracias por calificar su servicio con "+state.rating+(state.rating===1?" estrella":" estrellas")+".");
+    $("rateBox").style.display="none";
+  });
+
+  /* ---------- Enlaces WhatsApp generales ---------- */
+  var hello=waLink("Hola MC Transportadora, deseo reservar un servicio.");
+  $("headPhone").href=hello;
+  $("footWa").href=hello;
+
+  /* ---------- Inicio ---------- */
+  var start=new Date(Date.now()+60*60000);
+  start.setMinutes(Math.ceil(start.getMinutes()/5)*5,0,0);
+  $("dateInput").min=new Date().toISOString().slice(0,10);
+  setWhen(start);
+  renderVehicles();
+  renderCats();
+  renderDestinos();
+  renderCounts();
+  renderPay();
+  renderTrack();
+  gotoStep(1, false);
+})();
+</script>
+</body>
+</html>
